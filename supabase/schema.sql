@@ -1,0 +1,1 @@
+create table saved_items(id bigint generated always as identity primary key,user_id uuid,title text,url text,topic text,created_at timestamp default now());
