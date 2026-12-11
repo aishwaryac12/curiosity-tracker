@@ -4,9 +4,8 @@ import json
 agent = laya.Agent()
 
 def classify(title: str, description: str, source_type: str) -> dict:
-    # agent = laya.Agent()
 
-    state = f"Title: {title}\nDescription: {description[:4000]}\nSource Type: {source_type}"
+    state = f"Title: {title}\nDescription: {description[:5000]}\nSource Type: {source_type}"
 
     questions = {
         "topic": {
@@ -74,12 +73,3 @@ def classify(title: str, description: str, source_type: str) -> dict:
         "subtopic": result['answers']['subtopic']['choice'],
         "depth": result['answers']['depth']['choice']
     }
-
-# print(classify("The Role of Dopamine in Habit Formation", "Dopamine is a neurotransmitter that plays a crucial role in the brain's reward system...", "Article"))
-
-# def classify(title: str, description: str, source_type: str) -> dict:
-#     return {
-#         "topic": "AI",
-#         "subtopic": "Learning",
-#         "depth": "Beginner"
-#     }

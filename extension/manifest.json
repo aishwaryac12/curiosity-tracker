@@ -3,5 +3,6 @@
   "name": "Curiosity Tracker",
   "version": "0.1.0",
   "action": {"default_popup": "popup.html"},
-  "permissions": ["activeTab","storage"]
+  "permissions": ["activeTab","storage", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8000/*"]
 }

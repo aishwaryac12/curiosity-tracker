@@ -55,7 +55,7 @@ def create_user(user: UserCreate, db:Annotated[Session, Depends(get_db)]):
     return new_user
 
 
-@app.post('/api/saved_items', response_model=SavedItemResponse, status_code=status.HTTP_201_CREATED)
+@app.post('/api/saved_items', response_model=ClassificationResponse, status_code=status.HTTP_201_CREATED)
 def add_saved_item(item: SavedItemCreate, db:Annotated[Session, Depends(get_db)]):
     user = db.execute(
         select(db_models.User).where(db_models.User.id == item.user_id)).scalars().first()
@@ -77,7 +77,7 @@ def add_saved_item(item: SavedItemCreate, db:Annotated[Session, Depends(get_db)]
     db.commit()
     db.refresh(classification)
 
-    return new_item
+    return classification
 
 
 @app.get('/api/users/{user_id}', response_model=UserResponse)
